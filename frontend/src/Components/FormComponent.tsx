@@ -68,7 +68,7 @@ onChange={handleOnChange}
 <label htmlFor="price">Price: </label>
 <input 
 type="number"
-name="quantity"
+name="price"
 id="price"
 value={clothesArticle.price}
 onChange={handleOnChange}
@@ -85,7 +85,10 @@ value={clothesArticle.quantity}
 onChange={handleOnChange}
 min={0}
 ></input>
-
+<br />
+<button>
+    Submit
+</button>
     </form>
     <p>{responseMessage}</p>
 </div>

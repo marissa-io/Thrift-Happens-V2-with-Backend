@@ -79,7 +79,7 @@ try{
 })
 
 //DELETE route to delete one clothes article by id
-server.delte("/data/:id", async(req, res)=>{
+server.delete("/data/:id", async(req, res)=>{
     const id= Number(req.params.id); 
 // because params will convert to id to string, we have to convert it to a number    
 //to abide by the model schema
@@ -91,5 +91,20 @@ server.delte("/data/:id", async(req, res)=>{
         console.log(error)
         res.status(500).send(error);
 
+    }
+})
+
+//PATCH route to edit one clothes article by id
+
+server.patch("/data/:id", async (req, res)=>{
+    const id = Number(req.params.id);
+    const clothesArticle = req.body
+    try{
+        await clothesItem.findOneAndUpdate({id}, {...clothesArticle});
+        res.status(201).send({message: `Item with id ${id} has been successfully edited`})
+    }
+    catch(error){
+        console.log(error);
+        res.status(500).send(error);
     }
 })

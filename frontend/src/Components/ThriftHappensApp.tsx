@@ -252,6 +252,30 @@ async function getProductsFromDB(){
         console.log(error);
       }
     }
+    else{ // for if the id is not -1
+try{
+  await axios
+  .patch(`http://localhost:3000/data/${clothesArticle.id}`, clothesArticle)
+  .then((res)=> setResponseMessage(res.data.message))
+  .then(()=> getProductsFromDB());
+   setClothesArticle({
+        id: -1,
+        name: "",
+        image: "",
+        fit: "men",
+        category: "hoodie",
+        size: "M",
+        color: "",
+        description: "",
+        price: 0,
+        quantity: 0,
+         itemQuantity: 0,
+      })
+}
+  catch(error){
+    console.log(error);  
+}
+    }
   }
 
   async function handleDeleteItem(id: number){
