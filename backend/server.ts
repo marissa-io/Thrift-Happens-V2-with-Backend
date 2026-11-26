@@ -84,7 +84,7 @@ server.delte("/data/:id", async(req, res)=>{
 // because params will convert to id to string, we have to convert it to a number    
 //to abide by the model schema
     try{
-        await ClothesItem.findOneAndDelete({id})
+        await clothesItem.findOneAndDelete({id})
     res.status(201).send({messsage: `Item with id ${id} has been successfully deleted`});
     }
     catch(error){

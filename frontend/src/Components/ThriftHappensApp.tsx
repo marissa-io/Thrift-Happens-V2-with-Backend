@@ -26,7 +26,8 @@ export interface ItemsContainerProps {
     userQuantity: number,
     price: number,
   ) => void;
-  handleDeleteItem :(id: number) => void;
+  handleDeleteItem: (id: number) => void;
+  handleEditItem: (id: number) => void;
 }
 
 export interface ItemsQuantity {
@@ -78,7 +79,7 @@ export default function ThriftHappensApp() {
   });
 async function getProductsFromDB(){
   try{
-    const{data} = await. axios.get("http://localhost:3000/data");
+    const{data} = await axios.get("http://localhost:3000/data");
     setProducts(
       data.sort((a:ClothingProduct, b:ClothingProduct)=> b.id - a.id),
     );
@@ -263,6 +264,11 @@ await axios.delete(`http://localhost:3000/data/${id}`)
     }
   }
 
+  function handleEditItem(id: number){
+const itemToEdit: ClothingProduct =
+ products.find((item) => item.id === id) ||{...clothesArticle};
+setClothesArticle({...itemToEdit});
+  }
   return (
     <div>
       <NavBar />
@@ -273,6 +279,7 @@ await axios.delete(`http://localhost:3000/data/${id}`)
           handleAdjustQuantityCounter={handleAdjustQuantityCounter}
           handleAddToCheckout={handleAddToCheckout}
           handleDeleteItem={handleDeleteItem}
+          handleEditItem={handleEditItem}
         />
         <CheckoutContainer
           checkoutItems={checkoutItems}
