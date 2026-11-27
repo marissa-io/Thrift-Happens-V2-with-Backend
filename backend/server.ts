@@ -20,6 +20,7 @@ if(!MONGO_URI){
     throw new Error("Mongo URI is not found in .env file");
 }
 
+
 mongoose.connect(MONGO_URI).then(()=> server.listen(port, () => {
     console.log(`Connected to DB\nServer is listening on port ${port}`)
 }),)
@@ -85,7 +86,7 @@ server.delete("/data/:id", async(req, res)=>{
 //to abide by the model schema
     try{
         await clothesItem.findOneAndDelete({id})
-    res.status(201).send({messsage: `Item with id ${id} has been successfully deleted`});
+    res.status(201).send({message: `Item with id ${id} has been successfully deleted`});
     }
     catch(error){
         console.log(error)

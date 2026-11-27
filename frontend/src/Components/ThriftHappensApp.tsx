@@ -127,18 +127,12 @@ async function getProductsFromDB(){
     setItemsQuantity((prevData) =>
       prevData.map((prev) =>
         prev.id === id
-          ? {
+           ? {
               ...prev,
               userQuantity: Math.max(
                 prev.userQuantity + delta <= remainQuantity
                   ? prev.userQuantity + delta
                   : prev.userQuantity,
-                0,
-              ),
-              remainQuantit: Math.max(
-                prev.remainQuantity - delta <= remainQuantity
-                  ? prev.remainQuantity - delta
-                  : prev.remainQuantity,
                 0,
               ),
             }
